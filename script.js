@@ -5,6 +5,7 @@ const reducedMotion = window.matchMedia(
   const revealElements = document.querySelectorAll(".reveal");
   const tiltCards = document.querySelectorAll("[data-tilt]");
   
+  /* Reveal text and sections as they enter the viewport. */
   if (!reducedMotion.matches && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js-motion");
   
@@ -28,10 +29,7 @@ const reducedMotion = window.matchMedia(
     });
   }
   
-  /*
-    Subtle 3D movement based on each card's position in the viewport.
-    The cards settle into place as the visitor scrolls.
-  */
+  /* Add subtle 3D movement to the project cards while scrolling. */
   if (!reducedMotion.matches && tiltCards.length > 0) {
     let scheduled = false;
   
@@ -56,8 +54,15 @@ const reducedMotion = window.matchMedia(
         const rotateX = distance * 7;
         const rotateY = distance * -5;
   
-        card.style.setProperty("--rotate-x", `${rotateX.toFixed(2)}deg`);
-        card.style.setProperty("--rotate-y", `${rotateY.toFixed(2)}deg`);
+        card.style.setProperty(
+          "--rotate-x",
+          `${rotateX.toFixed(2)}deg`
+        );
+  
+        card.style.setProperty(
+          "--rotate-y",
+          `${rotateY.toFixed(2)}deg`
+        );
       });
   
       scheduled = false;
@@ -70,7 +75,10 @@ const reducedMotion = window.matchMedia(
       }
     }
   
-    window.addEventListener("scroll", scheduleTiltUpdate, { passive: true });
+    window.addEventListener("scroll", scheduleTiltUpdate, {
+      passive: true
+    });
+  
     window.addEventListener("resize", scheduleTiltUpdate);
   
     updateCardTilt();
